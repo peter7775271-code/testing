@@ -1,8 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
-import dynamic from "next/dynamic";
+"use client";
+
 import { useMemo, useState } from "react";
 import "katex/dist/katex.min.css";
-import type { MathJaxConfig } from "react-katex";
 import { BlockMath } from "react-katex";
 import { create, all } from "mathjs";
 
@@ -133,10 +132,6 @@ export default function Home() {
   const [latexInput, setLatexInput] = useState(defaultLatex);
   const [functionInput, setFunctionInput] = useState(defaultFunctionLatex);
 
-  const mathJaxConfig: MathJaxConfig = {
-    throwOnError: false,
-  };
-
   const mathExpression = useMemo(
     () => latexToMathExpression(functionInput),
     [functionInput],
@@ -172,8 +167,9 @@ export default function Home() {
               spellCheck={false}
             />
             <p className="text-xs text-zinc-500">
-              Supports inline math like <code>\alpha + \beta</code> and display
-              math like <code>\int_0^\infty e^{-x}\,dx</code>.
+              Supports inline math like{" "}
+              <code>{String.raw`\alpha + \beta`}</code> and display math like{" "}
+              <code>{String.raw`\int_0^\infty e^{-x}\,dx`}</code>.
             </p>
           </div>
 
@@ -193,8 +189,10 @@ export default function Home() {
               LaTeX graph
             </h2>
             <p className="text-xs text-zinc-500">
-              Example: <code>f(x) = \sin(x)</code>,{" "}
-              <code>y = x^2</code>, <code>\sqrt{x}</code>
+              Example:{" "}
+              <code>{String.raw`f(x) = \sin(x)`}</code>,{" "}
+              <code>{String.raw`y = x^2`}</code>,{" "}
+              <code>{String.raw`\sqrt{x}`}</code>
             </p>
           </div>
 
@@ -208,9 +206,11 @@ export default function Home() {
               />
               <div className="rounded-md bg-blue-50 px-3 py-2 text-xs text-blue-800">
                 This is a lightweight LaTeX-like parser. It understands{" "}
-                <code>\sin</code>, <code>\cos</code>, <code>\tan</code>,{" "}
-                <code>\sqrt{&bull;}</code>, powers <code>^</code>, and
-                basic arithmetic.
+                <code>{String.raw`\sin`}</code>,{" "}
+                <code>{String.raw`\cos`}</code>,{" "}
+                <code>{String.raw`\tan`}</code>,{" "}
+                <code>{String.raw`\sqrt{\cdot}`}</code>, powers <code>^</code>,
+                and basic arithmetic.
               </div>
             </div>
 
